@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Two UAE collapses: would the warning scores have told you?</title>
+<meta name="description" content="NMC Health and Arabtec both collapsed in 2020. This study tests whether three well-known warning scores could have told them apart from healthy rivals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c2a4a'/%3E%3Cpath d='M6 11h20M6 17h20' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M6 23h20M6 26h20' stroke='%23ff8f7d' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Two UAE giants collapsed in 2020. Would the usual warning scores have told you?</h1>
+  <p class="lead">Mostly, no. NMC Health passed because $3.9&nbsp;billion of its debt was missing from its accounts. Arabtec, which helped build the Burj Khalifa, got a perfect 9 out of 9 for financial health less than two years before its shareholders voted to wind it up.</p>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="h-pass">
+  <h2 id="h-pass">The scores next to what happened</h2>
+  <p>Three scores are commonly used to spot trouble. <b>Altman Z</b> looks for bankruptcy risk, <b>Beneish M</b> for signs of manipulated profits, and <b>Piotroski F</b> counts nine signs of financial health. Each company that collapsed is shown with rivals that didn't.</p>
+  <div class="scroll"><table class="scores"><thead><tr><th scope="col">Company and year</th><th scope="col">Altman Z<small>Below 1.1 is a red flag</small></th><th scope="col">Beneish M<small>Above −1.78 is a red flag</small></th><th scope="col">Piotroski F<small>2 or less out of 9 is a red flag</small></th><th scope="col">Auditor's opinion</th></tr></thead><tbody id="scores"></tbody></table></div>
+  <ul id="twist"></ul>
+</section>
+
+<section class="wrap" aria-labelledby="h-ledger">
+  <h2 id="h-ledger">NMC Health: the score was right about the wrong numbers</h2>
+  <p>NMC was the UAE's largest private hospital group and a FTSE 100 company. It went into administration in April 2020. Its staff kept spreadsheets that sorted its loans into two kinds: "Showing" and "Non-Showing". Only the first kind reached investors.</p>
+  <div class="ledger">
+    <table>
+      <caption>Debt at 31 December 2018, US$ million</caption>
+      <thead><tr><th scope="col">Type</th><th scope="col">Showing</th><th scope="col">Non-Showing</th></tr></thead>
+      <tbody id="debt"></tbody>
+    </table>
+    <div class="verdict">
+      <p>Bankruptcy score (Altman Z)</p>
+      <p class="big" id="hero-score" aria-live="polite"></p>
+      <p id="hero-note"></p>
+      <button type="button" id="reveal" aria-pressed="false">Show the hidden debt</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-read">
+  <h2 id="h-read">Reading NMC's accounts differently doesn't help</h2>
+  <p>Accounts leave room for judgement. Does "receivables" mean customers only, or everyone who owes money? Do leases count as debt? This study scored NMC's 2018 accounts under every combination of <span id="n-choices"></span> such choices: <b id="n-combos"></b> versions in all. <b>None of them raised a red flag on any score.</b></p>
+  <div id="strips"></div>
+  <details><summary>See the choices that were tested</summary><div class="scroll"><table id="choices"><thead><tr><th scope="col">Figure</th><th scope="col">Readings tested</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+
+<section class="wrap" aria-labelledby="h-try">
+  <h2 id="h-try">Put NMC's debt back and the bankruptcy score fires</h2>
+  <p>The UK's financial regulator later published what NMC's debt should have been. It didn't say where the money went, or how soon all of it was due, so you can set those yourself.</p>
+  <div class="try">
+    <div class="controls">
+      <label for="s-debt">Hidden debt added <output id="o-debt"></output></label><input type="range" id="s-debt" min="0" max="100" value="100">
+      <label for="s-left">Borrowed money still there, as buildings or other long-lived assets <output id="o-left"></output></label><input type="range" id="s-left" min="0" max="100" value="50">
+      <label for="s-soon">Hidden term loans due within a year <output id="o-soon"></output></label><input type="range" id="s-soon" min="0" max="100" value="37">
+    </div>
+    <div class="result"><p>Altman Z</p><p class="big" id="try-score" aria-live="polite"></p><p id="try-note"></p></div>
+  </div>
+  <p>With all the hidden debt added, no setting here escapes the red flag. There is one way out: if about a third or more of the hidden borrowing had been sitting in the bank as cash, the score could stay above the line. That's hard to square with a company that ran out of money, but the accounts alone can't rule it out.</p>
+  <p>The Beneish score would not have helped. It treats rising debt as a sign that a company is <em>less</em> likely to be manipulating its profits. Adding US$1 billion of debt to NMC's 2018 figures moves it further from the red flag, from −2.46 to −2.61.</p>
+</section>
+
+<section class="wrap" aria-labelledby="h-clues">
+  <h2 id="h-clues">Two clues in NMC's notes, and only one survived checking</h2>
+  <div class="clues">
+    <article>
+      <h3>The false alarm</h3>
+      <p>Page 150 says a one-point rise in interest rates would cost NMC $18.3 million. That implies about $1.83 billion of debt after deposits, far more than its $1.21 billion of loans. It looks like a slip that reveals the hidden debt.</p>
+      <p><b>It isn't.</b> Add the published bond, sukuk and leases, take off bank deposits, and you get $18.302 million, exactly the figure printed. NMC had counted fixed-rate debt too. There is no hidden debt in this number.</p>
+    </article>
+    <article>
+      <h3>The one worth asking about</h3>
+      <p>NMC's bank interest in 2018 was 7.3% of its average published loans. In 2013 it was 4.0%. A company paying more interest than its loans seem to explain may have loans you can't see.</p>
+      <p><b>It's a question, not proof.</b> Market rates rose over those years, and NMC took out and repaid more than $1.5 billion of loans during 2018, so its debt may have been higher mid-year than at year end.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-arab">
+  <h2 id="h-arab">Arabtec: a perfect score on the way down</h2>
+  <p>Nothing here needed hiding. Arabtec lost AED 3.5 billion in 2016, raised new money in 2017 and made a profit in 2018. Its shareholders voted to wind it up on 30 September 2020.</p>
+  <div class="scroll"><table class="scores"><thead><tr><th scope="col">Arabtec's accounts</th><th scope="col">Altman Z</th><th scope="col">Beneish M</th><th scope="col">Piotroski F</th><th scope="col">Auditor's opinion</th></tr></thead><tbody id="arabtec"></tbody></table></div>
+  <div class="clues">
+    <article>
+      <h3>Why it got 9 out of 9</h3>
+      <p>Piotroski mostly asks whether things are better than last year. After a disaster, almost everything is. In 2018 profit, margins and cash had all improved, so every check passed. The test doesn't ask whether the company is now strong, and Arabtec still owed slightly more in the short term than it could cover with its current assets.</p>
+    </article>
+    <article>
+      <h3>Why its bankruptcy flag doesn't settle it</h3>
+      <p>Altman flagged Arabtec red every year. That looks like a success until you score a healthy builder. Orascom Construction, still trading and profitable today, scored <span id="oc-z"></span> in 2018, also a red flag. Arabtec scored <span id="ar-z"></span>. Builders run on customers' advance payments and suppliers' credit, which this score treats as danger.</p>
+    </article>
+    <article>
+      <h3>Past losses can vanish on paper</h3>
+      <p>In 2017 Arabtec cancelled 4.6 billion old shares to clear AED 4.65 billion of past losses. That is legal and disclosed, and Orascom made a similar transfer in 2018. But Altman counts past profits, so the paper change alone lifted Arabtec's 2017 score from <span id="ar-undone"></span> to <span id="ar-2017"></span>.</p>
+      <p>It fooled Piotroski too. Arabtec sold 1.5 billion new shares that year, yet it passed the "no new shares issued" check, because the total had fallen.</p>
+    </article>
+    <article>
+      <h3>What did separate them</h3>
+      <p>The auditor's opinion. Arabtec's auditors qualified it for 2017, 2018 and 2019, meaning they disagreed with part of the accounts or couldn't confirm it. Orascom's 2018 opinion was clean.</p>
+      <p>In the 2019 report, page 5, the auditor put a number on it: the loss should have been AED 1.1 billion bigger on one issue alone. It also warned that Arabtec might not be able to carry on.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-means">
+  <h2 id="h-means">What this means</h2>
+  <p class="point">Read the auditor's opinion before you trust a score.</p>
+  <p>For Arabtec, the plainest warning was in words, not ratios. It was public three years running. A score that only takes in the numbers will never see it.</p>
+  <p>For NMC, even that failed. Its auditor said the 2018 accounts gave a true and fair view. No score can find debt that isn't in the accounts, so a clean result tells you the numbers agree with each other, not that they are true.</p>
+  <h3>What this study can't show</h3>
+  <ul>
+    <li>Two collapses and three rivals can't prove how often these scores fail. The rivals were chosen for their business and region, not at random.</li>
+    <li>Qualified opinions aren't always followed by collapse. This study didn't measure how often they are.</li>
+    <li>Mediclinic and Aster are scored on slightly earlier years than NMC.</li>
+    <li>NMC's accounts for 2014 to 2017 haven't been scored as they were first published.</li>
+    <li>NMC's true debt at the end of 2017 isn't known, so its Beneish score with the full debt can't be worked out. The regulator calls its $5.91 billion total for 2018 an estimate.</li>
+    <li>Beneish can't be worked out for Arabtec in 2017 or 2019, because it needs a profit on sales in both years being compared.</li>
+    <li>Drake &amp; Scull, another UAE builder that failed, was left out because its accounts from before the collapse couldn't be found.</li>
+  </ul>
+</section>
+
+<section class="wrap" aria-labelledby="h-src">
+  <h2 id="h-src">Check the figures yourself</h2>
+  <p>Every number comes from a company's own report or the regulator's notice. The page is given for each.</p>
+  <div id="figures"></div>
+  <p>Hidden debt: <a href="https://www.fca.org.uk/publication/final-notices/nmc-health-plc-2023.pdf">Financial Conduct Authority, Final Notice to NMC Health plc</a>, 30 August 2023, pages 9 and 10. The same notice is the source for the "Showing" and "Non-Showing" records.</p>
+  <p>Arabtec's vote to wind up: <a href="https://gulfnews.com/business/property/arabtec-shareholders-vote-to-liquidate-the-dubai-construction-firm-1.1601475900638">Gulf News, 30 September 2020</a>.</p>
+  <p>This is a study of published records, not financial advice.</p>
+</section>
+</main>
+<script src="scores.js"></script><script src="data.js"></script><script src="study.js"></script><script src="page.js"></script>
+</body>
+</html>
